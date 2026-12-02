@@ -16,7 +16,7 @@ const priceBands = [
 ];
 const sorters = {
   relevance: null,
-  'price-asc': (a, b) => a.mrp - b.mrp,
+  'price-asc': (a, b) => a.price - b.price,
   'price-desc': (a, b) => b.price - a.price,
   rating: (a, b) => b.rating - a.rating,
   discount: (a, b) => discountPct(b) - discountPct(a),
