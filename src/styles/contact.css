@@ -1,0 +1,93 @@
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.contact-tile {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  font-size: 14px;
+}
+
+.contact-tile > .icon {
+  flex-shrink: 0;
+  color: var(--peacock);
+}
+
+.contact-tile h2 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.contact-tile p {
+  color: var(--muted);
+}
+
+.contact-info a {
+  color: var(--peacock);
+  font-weight: 600;
+}
+
+.contact-main {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1000px) {
+  .contact-main {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.contact-ok {
+  margin-bottom: 18px;
+}
+
+.contact-form__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.faq details {
+  border-top: 1px solid var(--line-soft);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.faq details p {
+  padding-bottom: 16px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+}
