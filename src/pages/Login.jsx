@@ -77,7 +77,7 @@ export default function Login() {
   return (
     <div className="auth auth--login">
       <div className="auth__shell">
-        <AuthAside title="Welcome back to the bazaar." points={['Track every order in one place', 'Early access to Thursday drops', 'Saved addresses for one-tap checkout']} />
+        <AuthAside title="Welcome back to the bazaar." points={['Track every order in one place', 'Saved addresses for one-tap checkout']} />
         <div className="auth__card">
           <Logo />
           <h1>Sign in</h1>

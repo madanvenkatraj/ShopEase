@@ -621,14 +621,26 @@ export function StoreProvider({ children }) {
     return { ok: true, ticket };
   }, []);
 
+  // Saves the address, then asks the newsletter-confirm Edge Function to send the
+  // confirmation mail. A mail failure does not undo the sign-up; it is reported as
+  // mailed: false so the page can say so.
   const subscribeNewsletter = useCallback(async (email) => {
-    if (supabaseEnabled) {
-      const sb = await getSupabase();
-      const { error } = await sb.from('newsletter_subscribers').insert({ email: email.trim().toLowerCase() });
-      if (error?.code === '23505') return { ok: true, already: true };
-      if (error) return { ok: false, error: friendlyError(error, "We couldn't subscribe you. Please try again.") };
+    if (!supabaseEnabled) return { ok: true };
+    const cleanEmail = email.trim().toLowerCase();
+    const sb = await getSupabase();
+    const { error } = await sb.from('newsletter_subscribers').insert({ email: cleanEmail });
+    const already = error?.code === '23505';
+    if (error && !already) return { ok: false, error: friendlyError(error, "We couldn't subscribe you. Please try again.") };
+
+    let mailed = false;
+    try {
+      const { data, error: mailError } = await sb.functions.invoke('newsletter-confirm', { body: { email: cleanEmail } });
+      if (mailError) throw mailError;
+      mailed = data?.ok === true;
+    } catch (err) {
+      console.error('[ShopEase] Newsletter confirmation mail failed:', err);
     }
-    return { ok: true };
+    return { ok: true, already, mailed };
   }, []);
 
   const value = {

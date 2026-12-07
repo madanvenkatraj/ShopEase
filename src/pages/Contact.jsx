@@ -50,13 +50,21 @@ export default function Contact() {
       return;
     }
     setSending(true);
-    const res = await submitContact(form);
-    setSending(false);
+    let res;
+    try {
+      res = await submitContact(form);
+    } catch (err) {
+      // An unexpected failure must not leave the form stuck on "Sending".
+      console.error('[ShopEase] Contact message failed:', err);
+      res = { ok: false, error: "We couldn't send your message. Please try again." };
+    } finally {
+      setSending(false);
+    }
     if (!res.ok) {
       notify(res.error, 'error');
       return;
     }
-    setTicket({ id: res.ticket, email: form.email.trim() });
+    setTicket({ id: res.ticket });
     setForm(blank);
     notify(`Message sent. Ticket ${res.ticket} created.`);
   };
@@ -112,7 +120,7 @@ export default function Contact() {
           {ticket && (
             <div className="form-alert form-alert--success contact-ok">
               <Icon name="check" size={18} />
-              <span>Thanks! Your ticket <strong>{ticket.id}</strong> is open. We've emailed a copy to {ticket.email}.</span>
+              <span>Thanks! Your ticket <strong>{ticket.id}</strong> is open. Keep this number for your records.</span>
             </div>
           )}
           <form className="form-grid contact-form" onSubmit={submit} noValidate>

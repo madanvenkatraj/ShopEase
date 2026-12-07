@@ -67,6 +67,10 @@ create table if not exists public.newsletter_subscribers (
   created_at timestamptz not null default now()
 );
 
+-- Set by the newsletter-confirm Edge Function when the confirmation mail goes out.
+-- Added with "if not exists" so a database created before this column can run the file again.
+alter table public.newsletter_subscribers add column if not exists confirmation_sent_at timestamptz;
+
 -- ---------------------------------------------------------------------------
 -- Row level security
 -- ---------------------------------------------------------------------------

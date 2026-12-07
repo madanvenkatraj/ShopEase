@@ -75,9 +75,15 @@ function Shell() {
   );
 }
 
+// The live preview is served under /api/workspace/preview/<id>/. The router must
+// treat that prefix as the app root, otherwise "/" matches no route and NotFound
+// is shown. Production (Vercel) is served from the domain root, so no basename there.
+const PREVIEW_PREFIX = /^\/api\/workspace\/preview\/[^/]+/;
+const routerBasename = typeof window !== 'undefined' ? (window.location.pathname.match(PREVIEW_PREFIX)?.[0] ?? undefined) : undefined;
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <StoreProvider>
         <Shell />
       </StoreProvider>

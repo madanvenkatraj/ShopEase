@@ -215,7 +215,6 @@ export default function Settings() {
 
           <section id="set-notifications" className="card settings-section">
             <h2 className="card__title">Notifications</h2>
-            <Switch label="Order updates by email" hint="Confirmations, shipping and delivery" checked={prefs.email} onChange={(v) => setPref('email', v, v ? 'Email updates on' : 'Email updates off')} />
             <Switch label="SMS alerts" hint="Delivery OTPs are always sent" checked={prefs.sms} onChange={(v) => setPref('sms', v, v ? 'SMS alerts on' : 'SMS alerts off')} />
             <Switch label="Push notifications" hint="On the ShopEase app and this browser" checked={prefs.push} onChange={(v) => setPref('push', v, v ? 'Push notifications on' : 'Push notifications off')} />
             <Switch label="Offers and deals" hint="At most one message a week" checked={prefs.offers} onChange={(v) => setPref('offers', v, v ? "You'll hear about deals" : 'Deal messages off')} />

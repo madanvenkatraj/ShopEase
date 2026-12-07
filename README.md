@@ -83,6 +83,26 @@ Both values are in Supabase under **Project Settings > API**. They are public cl
 
 When both variables are set, the store starts signed out, requires an account at checkout, and saves everything to Supabase. If they are missing or incomplete, it falls back to demo mode.
 
+### 4. Set up the newsletter confirmation mail
+
+After a newsletter sign-up, the site asks the `newsletter-confirm` Edge Function (`supabase/functions/newsletter-confirm`) to send a confirmation mail. The function sends it through the [Resend](https://resend.com) mail API. Until these steps are done the sign-up is still saved, but no mail is sent and the page says so.
+
+1. Run `supabase/schema.sql` again in the SQL Editor (it adds the `confirmation_sent_at` column to an existing database).
+2. Create a Resend API key and verify the domain you will send from.
+3. Set the secrets for the function. Keep them in Supabase, not in this repository:
+
+```bash
+supabase secrets set RESEND_API_KEY=<resend api key> MAIL_FROM="ShopEase <news@your-verified-domain>"
+```
+
+4. Deploy the function:
+
+```bash
+supabase functions deploy newsletter-confirm
+```
+
+The function reads `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, which Supabase provides to every function. The service role key is never sent to the browser. A confirmation is sent only to an address that is already in `newsletter_subscribers`, and only once.
+
 ### What is stored where
 
 | Data | Demo mode | Supabase mode |
@@ -91,7 +111,7 @@ When both variables are set, the store starts signed out, requires an account at
 | Cart, wishlist, addresses, preferences | Browser | `profiles` (a guest cart is merged in at sign-in) |
 | Orders | Browser | `orders` |
 | Contact messages | Not sent | `contact_messages` |
-| Newsletter sign-ups | Not sent | `newsletter_subscribers` |
+| Newsletter sign-ups | Not sent | `newsletter_subscribers`; confirmation mail sent by the `newsletter-confirm` function |
 | Product catalogue, admin dashboard figures | Built in (`src/data`) | Built in (`src/data`) |
 
 Payments are simulated in both modes. No real payment is taken.
@@ -139,6 +159,6 @@ src/
   styles/       global.css plus one stylesheet per page
   utils/        formatting, validation and PDF invoice helpers
 public/         favicon, Netlify _redirects
-supabase/       schema.sql for Supabase mode
+supabase/       schema.sql for Supabase mode; functions/newsletter-confirm (confirmation mail)
 vercel.json     Vercel build, rewrite and header settings
 ```

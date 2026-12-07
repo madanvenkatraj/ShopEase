@@ -38,7 +38,7 @@ function useCountdown() {
 const brands = ['Sony', 'Apple', 'Nike', "Levi's", 'Samsung', 'boAt', 'LEGO', 'Minimalist', 'Fossil', 'JBL'];
 
 export default function Home() {
-  const { addToCart, notify, subscribeNewsletter } = useStore();
+  const { addToCart, notify, subscribeNewsletter, backend } = useStore();
   const navigate = useNavigate();
   const [h, m, s] = useCountdown();
   const [email, setEmail] = useState('');
@@ -74,7 +74,18 @@ export default function Home() {
       return;
     }
     setEmail('');
-    notify(res.already ? "You're already subscribed. See you on Thursday." : 'You are subscribed. Watch your inbox for Thursday drops.');
+    if (res.mailed === false) {
+      notify(
+        res.already
+          ? "You're already subscribed, but we couldn't send the confirmation email. Please try again later."
+          : "You're subscribed, but we couldn't send the confirmation email. Please try again later.",
+        'error',
+      );
+    } else if (res.already) {
+      notify("You're already subscribed.");
+    } else {
+      notify(backend === 'supabase' ? 'You are subscribed. Check your inbox for a confirmation email.' : 'You are subscribed.');
+    }
   };
 
   return (
@@ -252,7 +263,7 @@ export default function Home() {
         <div className="newsletter">
           <div>
             <h2>Get Thursday drops before everyone else</h2>
-            <p>One email a week with early access to deals. No spam, unsubscribe anytime.</p>
+            <p>We&apos;ll send a confirmation to your inbox. No spam.</p>
           </div>
           <form onSubmit={subscribe} noValidate className="newsletter__form">
             <label htmlFor="nl-email" className="visually-hidden">Email address</label>

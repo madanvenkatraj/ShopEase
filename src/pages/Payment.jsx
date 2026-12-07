@@ -68,7 +68,7 @@ export default function Payment() {
         <div className="card success">
           <span className="success__icon"><Icon name="check" size={40} stroke={2.6} /></span>
           <h1>Order placed</h1>
-          <p>Thanks for shopping with ShopEase. A confirmation has been sent to your email and phone.</p>
+          <p>Thanks for shopping with ShopEase. Your order is placed.</p>
           <dl className="success__facts">
             <div><dt>Order ID</dt><dd>{placed.id}</dd></div>
             <div><dt>Amount</dt><dd>{formatPrice(placed.total)}</dd></div>
