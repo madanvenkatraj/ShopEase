@@ -1213,6 +1213,21 @@ select.input {
   text-decoration: line-through;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard:hover,
+  .pcard:focus-within,
+  .pcard__wish:hover,
+  .pcard__wish:active {
+    transform: none;
+  }
+
+  .pcard:hover .pcard__media img,
+  .pcard:focus-within .pcard__media img {
+    transform: none;
+  }
+}
+
 .btn--add {
   margin-top: 8px;
   height: 40px;
